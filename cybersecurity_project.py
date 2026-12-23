@@ -3,31 +3,42 @@ import streamlit as st # type: ignore
 import random
 
 
-#                                                                                                                                            -: من السطر 10 الى السطر 57 
-#                                                                                                                                                           -: CSS Block
-#                                   .الكود القادم يستخدم لتنسيق النصوص والخيارات في واجهة المستخدم بحيث تكون من اليمين إلى اليسار، بما يتناسب مع اللغة العربية
+#                                                                                                                                            -: من السطر 10 الى السطر 68 
+#                                                                                                                                                      -: CSS Block
+#                                                                          .الكود القادم يستخدم لتنسيق النصوص والخيارات في واجهة المستخدم بحيث تكون من اليمين إلى اليسار، بما يتناسب مع اللغة العربية
 
 st.markdown("""
 <style>
-.stMarkdown, p, h1, h2, h3, label {
+[data-testid="stMarkdownContainer"], .stMarkdown, p, h2, h3 {
     direction: rtl;
     text-align: right;
+    width: 100%;
 }
 
-.stSubheader {
+[data-testid="stRadio"] {
     direction: rtl;
     text-align: right;
+    width: 100%;
 }
 
-[role="radiogroup"] {
+[data-testid="stRadio"] > label {
+    direction: rtl;
+    text-align: right;
+    width: 100%;
+    justify-content: flex-start;
+}
+
+[data-testid="stRadio"] [role="radiogroup"] {
     direction: rtl;
     align-items: flex-start;
+    width: 100%;
 }
 
-[role="radiogroup"] label {
+[data-testid="stRadio"] [role="radiogroup"] label {
     direction: rtl;
     text-align: right;
     justify-content: flex-start;
+    width: 100%;
 }
 
 .stTextInput > label, .stTextInput input {
@@ -63,13 +74,14 @@ st.markdown("""
 
 
 
+
 if "page" not in st.session_state:
     st.session_state.page = "1"
 if "user_name" not in st.session_state:
     st.session_state.user_name = ""
 
 
-#                                                                                                            -: من السطر 75 الى السطر 101
+#                                                                                                            -: من السطر 88 الى السطر 117
 #                                                                                                  -:الصفحة الأولى (الصفحة الرئيسيه)
 #                                               الكود القادم يستخدم للترحيب بالمستخدم مع إدخال الاسم للمتابعة إلى الصفحات الأخرى                                                                                                                                                                                                               
 
@@ -106,7 +118,7 @@ if st.session_state.page == "1":
 
 
 
-#                                                                                                           -: من السطر 106 الى السطر 132
+#                                                                                                           -: من السطر 125 الى السطر 154
 #                                                                                               -: الصفحة الثانية (صفحة الاسئلة الشائعه) 
 #                                                            هذا الكود يستخدم لعرض الأسئلة الشائعة حول الأمن السيبراني والإجابات عليها
 
@@ -144,7 +156,7 @@ elif st.session_state.page == "2":
 
 
 
-#                                                                                                                               -: من السطر 139 الى السطر 183
+#                                                                                                                               -: من السطر 163 الى السطر 210
 #                                                                                                       -: الصفحة الثالثة (صفحة التحقق من قوة كلمة المرور)
 #                                                         هذا الكود يستخدم للتحقق من قوة كلمة المرور التي يدخلها المستخدم ويعطيه ملاحظات حول مدى قوتها
 
@@ -197,9 +209,9 @@ elif st.session_state.page == "3":
             st.session_state.page = "5"
             st.rerun()
 
-#                                                                                                                        -: من السطر181 الى السطر 241
-#                                                                                                   -: الصفحة الرابعة (صفحة فاحص الروابط المشبوهة)
-#                                    هذا الكود يستخدم لفحص الروابط المشبوهة التي يدخلها المستخدم ويعطيه تقييمًا لمستوى الخطر المرتبط بالرابط
+#                                                                                                                      -: من السطر 216 الى السطر 279
+#                                                                                                           -: الصفحة الرابعة (صفحة فاحص الروابط المشبوهة)
+#                                                                       هذا الكود يستخدم لفحص الروابط المشبوهة التي يدخلها المستخدم ويعطيه تقييمًا لمستوى الخطر المرتبط بالرابط
 
 elif st.session_state.page == "4":
 
@@ -265,9 +277,8 @@ elif st.session_state.page == "4":
         if st.button("الذهاب إلى صفحة اختبار الأمن السيبراني"):
             st.session_state.page = "5"
             st.rerun()
-
-#                                                                                                                                                                         -: من السطر 245 الى السطر 386
-#                                                                                                                                           -: الصفحة الخامسة (صفحة اختبار الأمن السيبراني التفاعلي)
+#                                                                                                                       -: من السطر 285 الى السطر 426
+#                                                                                                      -: الصفحة الخامسة (صفحة اختبار الأمن السيبراني التفاعلي)
 #                                  هذا الكود يستخدم لإنشاء اختبار تفاعلي حول الأمن السيبراني، حيث يمكن للمستخدم الإجابة على أسئلة متعددة الخيارات والحصول على نتيجته النهائية مع تقييم أدائه
 
 elif st.session_state.page == "5":
@@ -414,6 +425,6 @@ elif st.session_state.page == "5":
             st.rerun()
 
 
-#لكي تفاعل الكود يجب عليك كتابه 
+#                         لكي تفاعل الكود يجب عليك كتابه 
 #       "streamlit run cybersecurity_project.py"
-#                     terminal في
+#                                   terminal في
