@@ -3,43 +3,59 @@ import streamlit as st # type: ignore
 import random
 
 
-#                                                                                                                                            -: من السطر 10 الى السطر 42 
+#                                                                                                                                            -: من السطر 10 الى السطر 57 
 #                                                                                                                                                           -: CSS Block
 #                                   .الكود القادم يستخدم لتنسيق النصوص والخيارات في واجهة المستخدم بحيث تكون من اليمين إلى اليسار، بما يتناسب مع اللغة العربية
 
 st.markdown("""
-    <style>
-    /* RTL for Arabic text and inputs */
-    div[data-testid="stExpander"],
-    div[data-testid="stExpander"] p,
-    div[data-testid="stAlert"],
-    div[data-testid="stTextInput"] label,
-    div[data-testid="stTextInput"] input,
-    div[data-testid="stHeading"] h3 {
-        direction: rtl;
-        text-align: right;
-        width: 100%;
-    }
+<style>
+.stMarkdown, p, h1, h2, h3, label {
+    direction: rtl;
+    text-align: right;
+}
 
-    /* Radio options & sidebar buttons */
-    div[data-testid="stRadio"] {
-        direction: rtl;
-        width: 100%;
-    }
+.stSubheader {
+    direction: rtl;
+    text-align: right;
+}
 
-    div[data-testid="stRadio"] div[role="radiogroup"] {
-        align-items: flex-start;
-    }
+[role="radiogroup"] {
+    direction: rtl;
+    align-items: flex-start;
+}
 
-    div[data-testid="stRadio"] label,
-    section[data-testid="stSidebar"] button {
-        direction: rtl;
-        justify-content: flex-start;
-        text-align: right;
-        width: 100%;
-    }
-    </style>
+[role="radiogroup"] label {
+    direction: rtl;
+    text-align: right;
+    justify-content: flex-start;
+}
+
+.stTextInput > label, .stTextInput input {
+    direction: rtl;
+    text-align: right;
+}
+
+.stButton {
+    direction: rtl;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.stAlert, .stExpander {
+    direction: rtl;
+    text-align: right;
+}
+
+[data-testid="stSidebar"] .stButton {
+    justify-content: flex-end;
+}
+
+[data-testid="stSidebar"] .stButton button {
+    text-align: right;
+}
+</style>
 """, unsafe_allow_html=True)
+
 
 
 
