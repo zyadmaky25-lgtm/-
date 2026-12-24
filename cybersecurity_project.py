@@ -95,7 +95,7 @@ if st.session_state.page == "1":
         st.session_state.user_name = st.text_input("name", value=st.session_state.user_name)
 
     with col2 :
-     st.markdown("<h3 style='text-align: right;'>:  ادخل اسمك للمتابعة</h3>", unsafe_allow_html=True)
+     st.markdown("<h3 style='text-align: right;'>   ادخل اسمك للمتابعة</h3>", unsafe_allow_html=True)
 
     if st.session_state.user_name:
         st.markdown(f"<h1 style='text-align: center;'>مرحبا {st.session_state.user_name}</h1>", unsafe_allow_html=True)
