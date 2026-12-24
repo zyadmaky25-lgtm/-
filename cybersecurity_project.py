@@ -163,7 +163,7 @@ elif st.session_state.page == "2":
 elif st.session_state.page == "3":
     st.markdown("<h1 style='text-align: center;'><u>هذه هي صفحة التحقق من قوة كلمة المرور</u></h1>", unsafe_allow_html=True)
 
-    st.subheader(f"مرحبا {st.session_state.user_name}، يمكنك التحقق من قوة كلمة المرور الخاصة بك هنا")
+    st.subheader(f"مرحبا {st.session_state.user_name}، يمكنك التحقق من قوة كلمة المرور هنا")
 
     is_valid = False
 
