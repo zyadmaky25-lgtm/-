@@ -231,7 +231,7 @@ elif st.session_state.page == "4":
 
             if not url_lower.startswith("https://"):
                 risk_score += 1
-                warnings.append("(HTTPS)الرابط لا يستخدم بروتوكول الحماية المشفر .")
+                warnings.append("(HTTPS) الرابط لا يستخدم بروتوكول الحماية المشفر .")
 
             if "@" in url_lower:
                 risk_score += 2
