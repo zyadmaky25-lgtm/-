@@ -3,69 +3,49 @@ import streamlit as st # type: ignore
 import random
 
 
-#                                                                                                                                            -: من السطر 10 الى السطر 68 
+#                                                                                                                                            -: من السطر 10 الى السطر 47 
 #                                                                                                                                                      -: CSS Block
 #                                                                          .الكود القادم يستخدم لتنسيق النصوص والخيارات في واجهة المستخدم بحيث تكون من اليمين إلى اليسار، بما يتناسب مع اللغة العربية
 
 st.markdown("""
-<style>
-[data-testid="stMarkdownContainer"], .stMarkdown, p, h2, h3 {
-    direction: rtl;
-    text-align: right;
-    width: 100%;
-}
+    <style>
+    /* RTL for Arabic text, lists, and inputs */
+    [data-testid="stMarkdownContainer"],
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] ul,
+    [data-testid="stExpander"],
+    [data-testid="stAlert"],
+    [data-testid="stTextInput"] label,
+    [data-testid="stTextInput"] input,
+    [data-testid="stHeading"] h3 {
+        direction: rtl;
+        text-align: right;
+        width: 100%;
+    }
 
-[data-testid="stRadio"] {
-    direction: rtl;
-    text-align: right;
-    width: 100%;
-}
+    /* Stretch radio wrapper and align options right */
+    [data-testid="stElementContainer"]:has([data-testid="stRadio"]),
+    [data-testid="stRadio"] {
+        width: 100%;
+        direction: rtl;
+        text-align: right;
+    }
 
-[data-testid="stRadio"] > label {
-    direction: rtl;
-    text-align: right;
-    width: 100%;
-    justify-content: flex-start;
-}
+    [data-testid="stRadio"] [role="radiogroup"] {
+        align-items: flex-start;
+        width: 100%;
+    }
 
-[data-testid="stRadio"] [role="radiogroup"] {
-    direction: rtl;
-    align-items: flex-start;
-    width: 100%;
-}
-
-[data-testid="stRadio"] [role="radiogroup"] label {
-    direction: rtl;
-    text-align: right;
-    justify-content: flex-start;
-    width: 100%;
-}
-
-.stTextInput > label, .stTextInput input {
-    direction: rtl;
-    text-align: right;
-}
-
-.stButton {
-    direction: rtl;
-    display: flex;
-    justify-content: flex-start;
-}
-
-.stAlert, .stExpander {
-    direction: rtl;
-    text-align: right;
-}
-
-[data-testid="stSidebar"] .stButton {
-    justify-content: flex-end;
-}
-
-[data-testid="stSidebar"] .stButton button {
-    text-align: right;
-}
-</style>
+    [data-testid="stRadio"] label,
+    [data-testid="stSidebar"] button {
+        width: 100%;
+        direction: rtl;
+        text-align: right;
+        justify-content: flex-start;
+    }
+    </style>
 """, unsafe_allow_html=True)
+
 
 
 
@@ -81,7 +61,7 @@ if "user_name" not in st.session_state:
     st.session_state.user_name = ""
 
 
-#                                                                                                            -: من السطر 88 الى السطر 117
+#                                                                                                            -: من السطر 68 الى السطر 97
 #                                                                                                  -:الصفحة الأولى (الصفحة الرئيسيه)
 #                                               الكود القادم يستخدم للترحيب بالمستخدم مع إدخال الاسم للمتابعة إلى الصفحات الأخرى                                                                                                                                                                                                               
 
@@ -118,7 +98,7 @@ if st.session_state.page == "1":
 
 
 
-#                                                                                                           -: من السطر 125 الى السطر 154
+#                                                                                                           -: من السطر 105 الى السطر 134
 #                                                                                               -: الصفحة الثانية (صفحة الاسئلة الشائعه) 
 #                                                            هذا الكود يستخدم لعرض الأسئلة الشائعة حول الأمن السيبراني والإجابات عليها
 
@@ -156,7 +136,7 @@ elif st.session_state.page == "2":
 
 
 
-#                                                                                                                               -: من السطر 163 الى السطر 210
+#                                                                                                                               -: من السطر 143 الى السطر 190
 #                                                                                                       -: الصفحة الثالثة (صفحة التحقق من قوة كلمة المرور)
 #                                                         هذا الكود يستخدم للتحقق من قوة كلمة المرور التي يدخلها المستخدم ويعطيه ملاحظات حول مدى قوتها
 
@@ -209,7 +189,7 @@ elif st.session_state.page == "3":
             st.session_state.page = "5"
             st.rerun()
 
-#                                                                                                                      -: من السطر 216 الى السطر 279
+#                                                                                                                      -: من السطر 196 الى السطر 259
 #                                                                                                           -: الصفحة الرابعة (صفحة فاحص الروابط المشبوهة)
 #                                                                       هذا الكود يستخدم لفحص الروابط المشبوهة التي يدخلها المستخدم ويعطيه تقييمًا لمستوى الخطر المرتبط بالرابط
 
@@ -277,7 +257,7 @@ elif st.session_state.page == "4":
         if st.button("الذهاب إلى صفحة اختبار الأمن السيبراني"):
             st.session_state.page = "5"
             st.rerun()
-#                                                                                                                       -: من السطر 285 الى السطر 426
+#                                                                                                                       -: من السطر 264 الى السطر 406
 #                                                                                                      -: الصفحة الخامسة (صفحة اختبار الأمن السيبراني التفاعلي)
 #                                  هذا الكود يستخدم لإنشاء اختبار تفاعلي حول الأمن السيبراني، حيث يمكن للمستخدم الإجابة على أسئلة متعددة الخيارات والحصول على نتيجته النهائية مع تقييم أدائه
 
