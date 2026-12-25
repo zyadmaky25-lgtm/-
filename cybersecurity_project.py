@@ -166,7 +166,7 @@ elif st.session_state.page == "3":
         if not any(char.isdigit() for char in password):
             st.warning("كلمة المرور يجب أن تحتوي على رقم.")
             is_valid = False
-         if not any(char in r"!@#$%^&*()-_=+[{]}\|;:'\",<.>/?`~" for char in password):
+        if not any(char in r"!@#$%^&*()-_=+[{]}\|;:'\",<.>/?`~" for char in password):
             st.warning("كلمة المرور يجب أن تحتوي على رمز خاص.")
             is_valid = False
         if not is_english:
